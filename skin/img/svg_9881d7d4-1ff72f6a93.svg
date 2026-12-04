@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" version="1.1" width="345" height="576" viewBox="0 0 345.5 576.5">
+  <defs>
+    <mask id="master_svg0_1_6897" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0.25" y="0.25" width="425.978271484375" height="625.0429992675781">
+      <rect x="0.25" y="0.25" width="345" height="576" rx="24" fill="#FFFFFF" fill-opacity="1"/>
+    </mask>
+    <filter id="master_svg1_1_6893" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB" x="-0.2" y="-0.2" width="1.4" height="1.4">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="5.5" result="effect1_foregroundBlur"/>
+    </filter>
+    <linearGradient x1="1.0893640518188477" y1="-0.11047659814357758" x2="0.12670399248600006" y2="1" id="master_svg2_1_3464">
+      <stop offset="30.337437987327576%" stop-color="#00d5d9" stop-opacity="1"/>
+      <stop offset="52.46320366859436%" stop-color="#00b7d9" stop-opacity="1"/>
+      <stop offset="92.9181694984436%" stop-color="#cff2fc" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient x1="1.0893640518188477" y1="-0.11047659814357758" x2="0.12670399248600006" y2="1" id="master_svg3_1_3464">
+      <stop offset="30.337437987327576%" stop-color="#00d5d9" stop-opacity="1"/>
+      <stop offset="52.46320366859436%" stop-color="#00b7d9" stop-opacity="1"/>
+      <stop offset="92.9181694984436%" stop-color="#cff2fc" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient x1="1.0893640518188477" y1="-0.11047659814357758" x2="0.12670399248600006" y2="1" id="master_svg4_1_3464">
+      <stop offset="30.337437987327576%" stop-color="#00d5d9" stop-opacity="1"/>
+      <stop offset="52.46320366859436%" stop-color="#00b7d9" stop-opacity="1"/>
+      <stop offset="92.9181694984436%" stop-color="#cff2fc" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#master_svg0_1_6897)">
+    <g transform="matrix(0.7051982879638672,0.7090101838111877,-0.7051982879638672,0.7090101838111877,303.41760847106343,-68.54918945465761)" filter="url(#master_svg1_1_6893)">
+      <rect x="233.24949645996094" y="332.75074768066406" width="138.94102478027344" height="138.94102478027344" rx="0" stroke="url(#master_svg2_1_3464)" fill-opacity="0" fill="none" stroke-width="13.539477348327637"/>
+    </g>
+    <g transform="matrix(0.7051982283592224,0.709010124206543,-0.7051982283592224,0.709010124206543,263.84389141413885,-84.87909499558737)" style="opacity:0.30000001192092896;">
+      <rect x="233.25" y="276.6333923339844" width="218.09823608398438" height="218.09823608398438" rx="0" stroke="url(#master_svg3_1_3464)" fill-opacity="0" fill="none" stroke-width="6"/>
+    </g>
+    <g transform="matrix(0.7051982879638672,0.709010124206543,-0.7051982879638672,0.709010124206543,236.07079315185547,-96.33926343917847)" style="opacity:0.10000000149011612;">
+      <rect x="233.25" y="237.25" width="273.6512451171875" height="273.6512451171875" rx="0" stroke="url(#master_svg4_1_3464)" fill-opacity="0" fill="none" stroke-width="6"/>
+    </g>
+  </g>
+</svg>
