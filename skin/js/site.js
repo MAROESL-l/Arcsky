@@ -36,6 +36,130 @@ function showDemo(type) {
 
 const mobileButton = document.querySelector('.navbar-mobile-toggle');
 const mobileMenu = document.querySelector('#mobile-menu');
+const navbar = document.querySelector('.navbar');
+const cloudVendors = [
+  {name: '阿里云国际版', description: 'Alibaba Cloud · 电商与出海部署', icon: 'aliyun-d9b471d78f.webp', href: '/Arcsky/cloud/aliyun/'},
+  {name: '腾讯云国际版', description: 'Tencent Cloud · 游戏与实时音视频', icon: 'tengxun-2897d31ae3.webp', href: '/Arcsky/cloud/tencent/'},
+  {name: '亚马逊云（AWS）', description: 'Amazon Web Services · 全球应用部署', icon: 'yamaxun-1024b614ac.webp', href: '/Arcsky/cloud/aws/'},
+  {name: '谷歌云', description: 'Google Cloud · 数据分析与 AI', icon: 'google-59c9b4667b.webp', href: '/Arcsky/cloud/google/'},
+  {name: '火山云国际版（BytePlus）', description: 'BytePlus · 内容分发与视频服务', icon: 'byteplus-icon.svg', href: '/Arcsky/cloud/byteplus/'},
+  {name: '华为云国际版', description: 'Huawei Cloud · 企业上云与业务迁移', icon: 'huawei-5322722f9c.webp', href: '/Arcsky/cloud/huawei/'},
+  {name: '微软云 Azure', description: 'Microsoft Azure · 企业应用与混合云', icon: 'azure-icon.png', href: '/Arcsky/cloud/azure/'}
+];
+
+function addVendorNavigation(list, mobile = false) {
+  const product = list?.querySelector('a[href="/Arcsky/product/"]')?.parentElement;
+  if (!product) return null;
+
+  list.removeAttribute('role');
+  list.querySelectorAll(':scope > li[role="none"]').forEach(item => item.removeAttribute('role'));
+
+  const item = document.createElement('li');
+  item.className = `vendor-nav ${mobile ? 'mobile-menu-item' : 'navbar-menu-item'}`;
+  item.setAttribute('data-v-f0ce2dd0', '');
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = mobile ? 'vendor-nav-toggle' : 'vendor-nav-toggle navbar-link';
+  button.setAttribute('data-v-f0ce2dd0', '');
+  button.textContent = '云厂商';
+
+  const menu = document.createElement('div');
+  menu.className = 'vendor-nav-dropdown';
+  menu.id = mobile ? 'mobile-vendor-menu' : 'desktop-vendor-menu';
+  button.setAttribute('aria-controls', menu.id);
+
+  const panel = document.createElement('div');
+  panel.className = 'vendor-nav-panel';
+
+  const title = document.createElement('div');
+  title.className = 'vendor-nav-title';
+  title.textContent = '合作云厂商';
+
+  const entries = document.createElement('ul');
+  entries.className = 'vendor-nav-list';
+  for (const {name, description, icon, href} of cloudVendors) {
+    const entry = document.createElement('li');
+    const content = href ? document.createElement('a') : entry;
+    content.className = 'vendor-nav-entry';
+    if (href) {
+      content.href = href;
+      if (location.pathname.replace(/index\.html$/, '') === href) {
+        content.setAttribute('aria-current', 'page');
+        if (mobile) {
+          button.classList.add('mobile-menu-act');
+        } else {
+          item.classList.add('navbar-menu-act');
+        }
+      }
+      entry.append(content);
+    }
+
+    const logo = document.createElement('img');
+    logo.className = 'vendor-nav-icon';
+    logo.src = '/Arcsky/skin/img/' + icon;
+    logo.alt = '';
+    logo.width = 48;
+    logo.height = 48;
+    logo.decoding = 'async';
+
+    const copy = document.createElement('div');
+    const label = document.createElement('strong');
+    label.textContent = name;
+    const detail = document.createElement('p');
+    detail.textContent = description;
+    copy.append(label, detail);
+    content.append(logo, copy);
+    entries.append(entry);
+  }
+  panel.append(title, entries);
+  menu.append(panel);
+
+  setNavigation(button, menu, false);
+  if (!mobile) {
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') setNavigation(button, menu, true);
+    });
+    item.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse' && !menu.contains(document.activeElement)) {
+        setNavigation(button, menu, false);
+      }
+    });
+    item.addEventListener('focusout', event => {
+      if (!item.contains(event.relatedTarget) && !item.matches(':hover')) {
+        setNavigation(button, menu, false);
+      }
+    });
+  }
+  button.addEventListener('click', event => {
+    const mouseClick = event.pointerType === 'mouse' ||
+      (!event.pointerType && event.detail > 0 && matchMedia('(hover: hover)').matches);
+    if (!mobile && mouseClick) {
+      setNavigation(button, menu, true);
+    } else {
+      toggleNavigation(button, menu);
+    }
+  });
+  item.append(button, menu);
+  product.before(item);
+  if (!mobile) {
+    const fitDropdown = new ResizeObserver(() => {
+      const trigger = button.getBoundingClientRect();
+      if (!trigger.width) return;
+      const center = trigger.left + trigger.width / 2;
+      const available = Math.min(center, document.documentElement.clientWidth - center);
+      menu.style.setProperty('--vendor-panel-width', `${2 * (available - 16)}px`);
+    });
+    fitDropdown.observe(navbar);
+    fitDropdown.observe(button);
+  }
+  return {item, button, menu};
+}
+
+const desktopVendors = addVendorNavigation(navbar?.querySelector('.desktop-menu'));
+const mobileVendors = addVendorNavigation(mobileMenu?.querySelector('ul'), true);
+const vendorMenus = [desktopVendors, mobileVendors].filter(Boolean);
+
 function setNavigation(button, list, open) {
   if (!button || !list) return;
   list.hidden = !open;
@@ -43,6 +167,11 @@ function setNavigation(button, list, open) {
 }
 function toggleNavigation(button, list) {
   setNavigation(button, list, list.hidden);
+}
+
+function setMobileNavigation(open) {
+  if (!open && mobileVendors) setNavigation(mobileVendors.button, mobileVendors.menu, false);
+  setNavigation(mobileButton, mobileMenu, open);
 }
 
 function stateNode(key) {
@@ -307,12 +436,18 @@ if (backToTop) {
   update();
 }
 const mobileLayout = matchMedia('(max-width: 768px)');
+const mobileNavigationLayout = navbar?.classList.contains('navbar--primary-responsive')
+  ? matchMedia('(max-width: 1024px)')
+  : mobileLayout;
 function updateMobileLayout() {
   document.querySelector('.side-menu')?.classList.toggle('side-menu--mobile',mobileLayout.matches);
-  if (!mobileLayout.matches) setNavigation(mobileButton,mobileMenu,false);
 }
 mobileLayout.addEventListener('change',updateMobileLayout);
 updateMobileLayout();
+mobileNavigationLayout.addEventListener('change', () => {
+  setMobileNavigation(false);
+  if (desktopVendors) setNavigation(desktopVendors.button, desktopVendors.menu, false);
+});
 
 const dealsGrid = document.querySelector('.home > .aliyun-deals .deals-grid');
 const stackedDeals = matchMedia('(width < 1024px)');
@@ -444,9 +579,12 @@ document.addEventListener('click', event => {
   const element = event.target;
   if (!(element instanceof Element)) return;
   const control = element.closest('button, [role=tab], [role=button], a, [data-demo]');
-  if (!element.closest('.navbar, #mobile-menu')) setNavigation(mobileButton,mobileMenu,false);
+  if (!element.closest('.navbar, #mobile-menu')) setMobileNavigation(false);
+  for (const {item, button, menu} of vendorMenus) {
+    if (!item.contains(element) && !menu.hidden) setNavigation(button, menu, false);
+  }
   if (!control) return;
-  if (control === mobileButton) return toggleNavigation(mobileButton,mobileMenu);
+  if (control === mobileButton) return setMobileNavigation(mobileMenu.hidden);
   if (control === backToTop) return window.scrollTo({top:0, behavior:localScroll()});
   if (control.dataset.video) {
     const video = document.createElement('video');
@@ -497,7 +635,19 @@ document.addEventListener('keydown', event => {
   const target = event.target;
   if (!(target instanceof Element)) return;
   if (event.key==='Escape' && !serviceDialog?.open) {
-    if (mobileMenu && !mobileMenu.hidden) {setNavigation(mobileButton,mobileMenu,false);mobileButton.focus();}
+    const vendor = vendorMenus.find(({item, menu}) => !menu.hidden && item.contains(target));
+    if (vendor) {
+      setNavigation(vendor.button, vendor.menu, false);
+      vendor.button.focus();
+      return;
+    }
+    if (desktopVendors && !desktopVendors.menu.hidden) {
+      setNavigation(desktopVendors.button, desktopVendors.menu, false);
+    }
+    if (mobileMenu && !mobileMenu.hidden) {
+      setMobileNavigation(false);
+      mobileButton.focus();
+    }
   }
   if ((event.key==='Enter'||event.key===' ') && target.matches('[role=button]:not(button):not(a), .el-tabs__item')) {
     event.preventDefault();

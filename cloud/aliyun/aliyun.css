@@ -1,0 +1,292 @@
+.aliyun-page {
+  --aliyun-line: #dce9f4;
+  --aliyun-surface: #f4faff;
+  color: var(--theme-ink);
+  background: #fcfeff;
+  padding-top: 60px;
+  line-height: 1.65;
+}
+
+.aliyun-wrap { width: min(100% - 48px, 1160px); margin-inline: auto; }
+.aliyun-section { padding-block: clamp(48px, 6.5vw, 92px); }
+.aliyun-page :is(h1, h2, h3, p, dl, dd, ul, ol) { margin: 0; }
+.aliyun-page h2 {
+  margin-bottom: 16px;
+  font-size: clamp(27px, 3.2vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.aliyun-page h3 { font-size: 17px; line-height: 1.35; }
+.aliyun-page p { color: var(--theme-muted); }
+.aliyun-page a:focus-visible,
+.aliyun-faq summary:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 4px; }
+
+.aliyun-hero {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 82% 28%, #d7e9ff 0, transparent 47%),
+    radial-gradient(ellipse at 18% 65%, #d9f8f6 0, transparent 54%),
+    linear-gradient(180deg, #f4faff, #fcfeff);
+}
+.aliyun-hero-inner { padding-block: clamp(44px, 6.5vw, 92px) clamp(36px, 5vw, 68px); }
+.aliyun-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 15px 6px 10px;
+  border: 1px solid var(--aliyun-line);
+  border-radius: 24px;
+  background: #ffffffd9;
+  font-size: 13px;
+}
+.aliyun-partner img { object-fit: contain; }
+.aliyun-partner strong { color: var(--theme-ink); }
+.aliyun-partner span { padding-left: 10px; border-left: 1px solid var(--aliyun-line); }
+.aliyun-hero h1 {
+  margin: 22px auto 18px;
+  font-size: clamp(34px, 5.3vw, 68px);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+.aliyun-hero h1 span { display: block; color: var(--theme-primary); }
+.aliyun-page .aliyun-hero-copy { max-width: 36ch; margin-inline: auto; font-size: clamp(16px, 1.5vw, 19px); }
+.aliyun-hero-copy strong { color: var(--theme-primary-hover); }
+.aliyun-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 25px; }
+.aliyun-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.aliyun-button-primary { color: #fff; background: linear-gradient(105deg, #0067fe, var(--theme-cyan-dark)); }
+.aliyun-button-primary:hover { color: #fff; background: var(--theme-primary-hover); }
+.aliyun-button-secondary { color: var(--theme-primary-hover); background: #fff; border-color: #c5dcf5; }
+.aliyun-button-secondary:hover { background: #eaf5ff; }
+.aliyun-page .aliyun-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 590px;
+  margin: 36px auto 0;
+  padding: 17px 4px;
+  border: 1px solid var(--aliyun-line);
+  border-radius: 16px;
+  background: #ffffffb8;
+}
+.aliyun-stats div { display: flex; flex-direction: column-reverse; }
+.aliyun-stats div + div { border-left: 1px solid var(--aliyun-line); }
+.aliyun-stats dt { color: var(--theme-muted); font-size: 13px; }
+.aliyun-stats dd { color: var(--theme-primary-hover); font-size: clamp(18px, 3vw, 28px); font-weight: 750; }
+
+.aliyun-overview, .aliyun-services-inner, .aliyun-faq-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+}
+.aliyun-overview { align-items: center; }
+.aliyun-overview p + p { margin-top: 14px; }
+.aliyun-facts {
+  padding-inline: 22px;
+  border: 1px solid var(--aliyun-line);
+  border-radius: 16px;
+  background: var(--aliyun-surface);
+}
+.aliyun-facts div {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 13px;
+}
+.aliyun-facts div + div { border-top: 1px solid var(--aliyun-line); }
+.aliyun-facts dt { color: var(--theme-muted); text-align: right; }
+.aliyun-facts dd { color: var(--theme-primary-hover); font-size: clamp(22px, 3vw, 34px); font-weight: 700; }
+
+.aliyun-services { background: linear-gradient(115deg, #ecf6ff, #f0fbfc); }
+.aliyun-services-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
+.aliyun-service-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.aliyun-service-list li { padding: 16px; border: 1px solid var(--aliyun-line); border-radius: 12px; background: #fff; }
+.aliyun-service-list p, .aliyun-steps p { margin-top: 5px; font-size: 14px; }
+
+.aliyun-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+}
+.aliyun-steps li { position: relative; padding: 8px 16px 14px 0; }
+.aliyun-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 32px;
+  right: 0;
+  height: 1px;
+  background: #a9cff5;
+}
+.aliyun-step-art { position: absolute; }
+.aliyun-step-number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--theme-primary);
+  color: #fff;
+  font-weight: 700;
+}
+.aliyun-step-ring {
+  position: absolute;
+  inset: -4px;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+
+@keyframes aliyun-step-sweep {
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aliyun-step-ring { animation: aliyun-step-sweep 3.2s linear infinite; }
+  .aliyun-steps li:nth-child(2) .aliyun-step-ring { animation-delay: -.8s; }
+  .aliyun-steps li:nth-child(3) .aliyun-step-ring { animation-delay: -1.6s; }
+  .aliyun-steps li:nth-child(4) .aliyun-step-ring { animation-delay: -2.4s; }
+}
+.aliyun-process-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--theme-primary-hover);
+  font-weight: 700;
+}
+.aliyun-contact-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aliyun-faq { background: var(--aliyun-surface); }
+.aliyun-faq-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-areas: "heading questions" "contact questions";
+  grid-template-rows: auto 1fr;
+  row-gap: 16px;
+  align-items: start;
+}
+.aliyun-faq h2 { grid-area: heading; margin-bottom: 0; }
+.aliyun-faq-list { grid-area: questions; border-top: 1px solid var(--aliyun-line); }
+.aliyun-faq details { border-bottom: 1px solid var(--aliyun-line); }
+.aliyun-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 16px;
+  color: var(--theme-ink);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.aliyun-faq summary::-webkit-details-marker { display: none; }
+.aliyun-faq summary::after {
+  content: "+";
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  height: 28px;
+  border-radius: 50%;
+  background: #e4f1ff;
+  color: var(--theme-primary);
+}
+.aliyun-faq details[open] summary::after { content: "−"; background: var(--theme-primary); color: #fff; }
+.aliyun-faq details p { padding: 0 28px 16px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aliyun-faq summary::after { transition: background-color .2s ease, color .2s ease; }
+
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .aliyun-faq details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        grid-template-rows .3s cubic-bezier(.2, .7, .25, 1),
+        opacity .22s ease,
+        content-visibility .3s allow-discrete;
+    }
+    .aliyun-faq details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .aliyun-faq-answer { min-height: 0; overflow: hidden; }
+  }
+}
+
+.aliyun-contact {
+  grid-area: contact;
+  padding: clamp(12px, 2vw, 20px);
+  border-radius: 18px;
+  background: linear-gradient(140deg, #d6e9ff, #cff4f2 52%, #bedaff);
+}
+.aliyun-contact-card { padding: 18px; border-radius: 12px; background: #fff; }
+.aliyun-contact p { margin-top: 7px; font-size: 14px; }
+.aliyun-contact dl { display: grid; gap: 9px; margin-top: 14px; }
+.aliyun-contact dl div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.aliyun-contact dt { display: flex; align-items: center; gap: 8px; color: var(--theme-muted); }
+.aliyun-contact dt .aliyun-contact-icon {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #eaf4ff;
+  color: var(--theme-primary-hover);
+}
+.aliyun-contact dd { overflow-wrap: anywhere; font-weight: 600; }
+.aliyun-contact a { color: var(--theme-primary-hover); }
+
+@media (min-width: 769px) {
+  .aliyun-wrap:not(.aliyun-hero-inner) {
+    max-width: calc(100% - 144px);
+    margin-right: max(120px, (100% - 1160px) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  .aliyun-wrap { width: min(100% - 36px, 1160px); }
+  .aliyun-overview, .aliyun-services-inner, .aliyun-faq-inner { grid-template-columns: minmax(0, 1fr); }
+  .aliyun-faq-inner { grid-template-areas: "heading" "questions" "contact"; grid-template-rows: auto; }
+  .aliyun-service-list, .aliyun-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aliyun-steps li:nth-child(2)::after { display: none; }
+}
+
+@media (max-width: 360px) {
+  .aliyun-wrap { width: calc(100% - 28px); }
+  .aliyun-service-list li { padding: 12px; }
+}

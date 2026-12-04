@@ -1,0 +1,59 @@
+.about-motion-no-transition.about-motion-item,
+.about-motion-no-transition .about-motion-item {
+  transition: none;
+}
+
+.about-main [data-about-count] {
+  position: relative;
+  display: inline-block;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-main [data-about-count] > span {
+  color: inherit;
+  font: inherit;
+}
+
+.about-main .about-count-running > span:first-child {
+  opacity: 0;
+}
+
+.about-count-animation {
+  position: absolute;
+  inset: 0 0 auto auto;
+}
+
+.about-main .registered-card::before {
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at 82% 86%,
+    #c7f6ff50 0 1px,
+    #c7f6ff00 2px 31px
+  );
+  opacity: 0.32;
+  pointer-events: none;
+  content: '';
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-main .registered-card.about-motion-played::before {
+    transform-origin: 82% 86%;
+    animation: about-card-rings 1.35s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .about-main .primary-stat.about-motion-played .trend-icon img {
+    animation: about-trend-rise 850ms 120ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+
+@keyframes about-card-rings {
+  from { opacity: 0; transform: scale(0.76); }
+  to { opacity: 0.32; transform: scale(1); }
+}
+
+@keyframes about-trend-rise {
+  from { opacity: 0.45; translate: -6px 9px; }
+  to { opacity: 1; translate: 0 0; }
+}

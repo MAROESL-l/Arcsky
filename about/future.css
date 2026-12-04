@@ -1,0 +1,159 @@
+.about-main .future-section {
+  width: min(1167px, calc(100% - clamp(32px, 8vw, 96px)));
+  height: auto;
+  margin: clamp(72px, 10vw, 144px) auto clamp(76px, 9vw, 132px);
+}
+
+.about-main .future-heading {
+  max-width: 560px;
+  gap: 14px;
+  text-align: center;
+}
+
+.about-main .availability {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px clamp(10px, 2.2vw, 28px);
+  min-height: 54px;
+  height: auto;
+  margin-top: clamp(22px, 3.4vw, 40px);
+  padding: 6px clamp(12px, 2.2vw, 26px);
+  border: 1px solid #d8e8f6;
+  border-radius: 20px;
+  background: #f0f7ff;
+  text-align: center;
+}
+
+.about-main .availability strong {
+  color: #12518e;
+}
+
+.about-main .future-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-areas:
+    'registered registered partners'
+    'payment engineer quick'
+    'payment engineer support';
+  grid-template-rows: clamp(270px, 29vw, 360px) repeat(2, clamp(174px, 16vw, 208px));
+  gap: clamp(14px, 2vw, 24px);
+  width: 100%;
+  height: auto;
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+.about-main .future-card {
+  position: relative;
+  inset: auto;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border-radius: clamp(16px, 2.2vw, 24px);
+}
+
+.about-main .registered-card { grid-area: registered; }
+.about-main .partner-card { grid-area: partners; }
+.about-main .payment-card { grid-area: payment; }
+.about-main .engineer-card { grid-area: engineer; }
+.about-main .quick-card { grid-area: quick; }
+.about-main .support-card { grid-area: support; }
+
+.about-main .future-card .large-card-copy,
+.about-main .future-card .small-card-copy {
+  inset: clamp(16px, 3vw, 36px) clamp(12px, 2.5vw, 32px) auto;
+  gap: clamp(8px, 1.35vw, 16px);
+}
+
+.about-main .future-card .large-card-copy span,
+.about-main .future-card .small-card-copy span {
+  font-size: clamp(15px, 2vw, 24px);
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.about-main .future-card > img {
+  pointer-events: none;
+}
+
+.about-main .support-card > img {
+  inset: auto 0 0 auto;
+  width: min(46%, 188px);
+  height: auto;
+  opacity: 0.55;
+}
+
+.about-main .future-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    230px circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 50%),
+    #4b9bef34,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+.about-main :is(.registered-card, .support-card)::after {
+  background: radial-gradient(
+    250px circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 50%),
+    #c2faff55,
+    transparent 72%
+  );
+}
+
+.about-main .future-card.is-pressed::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-main .future-card:hover::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .about-main .future-card.scroll-reveal--visible:not(.about-motion-no-transition) {
+      transition: opacity .68s ease-out, translate .72s cubic-bezier(.16, 1, .3, 1),
+        scale .72s cubic-bezier(.16, 1, .3, 1), transform .22s ease, box-shadow .22s ease;
+      transition-delay: var(--reveal-delay, 0s), var(--reveal-delay, 0s), var(--reveal-delay, 0s), 0s, 0s;
+    }
+
+    .about-main .future-card > img {
+      transition: transform .3s ease;
+    }
+
+    .about-main .future-card::after {
+      transition: opacity .2s ease;
+    }
+
+    .about-main .future-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 28px -18px #123e7180;
+    }
+
+    .about-main .future-card:hover > img {
+      transform: scale(1.035);
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .about-main .future-section {
+    margin-block-end: 0;
+  }
+
+  .about-main .future-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'registered registered'
+      'partners partners'
+      'payment engineer'
+      'quick support';
+    grid-template-rows: 215px 205px 242px 170px;
+  }
+}

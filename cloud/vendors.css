@@ -1,0 +1,322 @@
+.vendor-page {
+  --rule: #d5e3ee;
+  --wash: #eff7fb;
+  background: #fcfeff;
+  color: #22252e;
+  padding: 60px 0 clamp(48px, 7vw, 96px);
+  line-height: 1.65;
+}
+.vendor-wrap { width: min(calc(100% - 48px), 1140px); margin: auto; }
+.vendor-page :is(h1,h2,h3,p,ol,ul,dl,dd) { margin: 0; }
+.vendor-page h1 { font-size: clamp(36px, 4.8vw, 70px); line-height: 1.13; letter-spacing: -.045em; }
+.vendor-page h1 span { display: block; color: var(--theme-primary); }
+.vendor-page h2 { font-size: clamp(24px, 2.7vw, 39px); line-height: 1.3; margin-bottom: 20px; }
+.vendor-page h3 { font-size: 18px; line-height: 1.4; }
+.vendor-page p { color: #526374; }
+.vendor-page :is(section,aside) { scroll-margin-top: 84px; }
+.vendor-page .intro { padding-block: clamp(48px, 6vw, 88px); }
+.vendor-page .intro > p:not(.brand) { margin-top: 20px; max-width: 42em; }
+.vendor-page .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-weight: 700; }
+.brand img { object-fit: contain; background: white; border-radius: 8px; padding: 4px; }
+.vendor-page .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 28px; }
+.vendor-page a { color: var(--theme-primary-hover); }
+.vendor-page .primary { background: #005be0; color: white; border-radius: 8px; padding: 11px 18px; text-decoration: none; }
+.vendor-page .primary:hover { background: #0049b6; }
+.vendor-page :is(a,summary):focus-visible { outline: 3px solid #007683; outline-offset: 3px; }
+.vendor-page :is(.overview,.catalog,.process,.questions,.contact) { padding-block: clamp(36px, 4vw, 64px); border-top: 1px solid var(--rule); }
+.vendor-page .overview p { max-width: 72ch; font-size: 18px; }
+.vendor-page .catalog ul,.vendor-page .process ol { list-style: none; padding: 0; display: grid; gap: 14px; }
+.vendor-page .catalog ul { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.vendor-page .catalog li { border-left: 3px solid #007683; background: var(--wash); padding: 18px; }
+.vendor-page li p { margin-top: 7px; }
+.vendor-page .process ol { counter-reset: step; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.vendor-page .process li { border-top: 2px solid #88bccd; padding-top: 12px; counter-increment: step; }
+.vendor-page .process li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 10px; color: #007683; font: 600 16px/1.4 ui-monospace, monospace; }
+.vendor-page .process > a { display: inline-block; margin-top: 22px; }
+.vendor-page .pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(26px,5vw,70px); }
+.vendor-page summary { cursor: pointer; font-weight: 650; padding-block: 15px; }
+.vendor-page details { border-bottom: 1px solid var(--rule); }
+.vendor-page details p { padding-bottom: 18px; }
+@supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+  .vendor-page .questions details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .vendor-page .questions details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .vendor-page .faq-answer { min-height: 0; overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vendor-page .questions details::details-content {
+      transition: grid-template-rows 280ms ease, opacity 220ms ease, content-visibility 280ms allow-discrete;
+    }
+  }
+}
+.vendor-page .contact { background: var(--wash); align-self: start; padding: clamp(24px,3vw,42px); }
+.vendor-page .contact dl { margin-top: 20px; }
+.vendor-page .contact dl div { display: flex; flex-wrap: wrap; gap: 16px; margin-block: 7px; }
+.vendor-page .contact dt { display: inline-flex; align-items: center; gap: 8px; color: #526374; }
+.vendor-page .contact-icon {
+  flex: none;
+  fill: none;
+  stroke: #007683;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tencent .feature,.aws .console,.huawei .migration { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; }
+.tencent .cover { width: 100%; height: clamp(220px,28vw,370px); object-fit: cover; border-radius: 64px 8px 64px 8px; }
+.tencent .overview { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+.aws .console { margin-block: 36px; background: #172c41; padding: clamp(24px,4vw,56px); border-radius: 16px; }
+.aws .console :is(h1,h2,h3),.aws .console .actions a { color: #fff; }
+.aws .console h1 span { color: #9aece9; }
+.aws .console p { color: #cfdfeb; }
+.aws .console .catalog { border: 0; }
+.aws .catalog h2 { font-size: 22px; }
+.aws .catalog ul,.azure .catalog ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.aws .catalog li { background: #223c54; border-color: #6bccc9; }
+.aws .process ol,.byteplus .process ol { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.google .intro { text-align: center; }
+.google .intro :is(.brand,.actions) { justify-content: center; }
+.google .intro > p { margin-inline: auto; }
+.google h1 span { display: inline; }
+.google .editorial { display: grid; grid-template-columns: 1fr 2fr; gap: 6%; }
+.google .catalog li { background: white; border: 1px solid var(--rule); border-top: 4px solid #005be0; }
+.google .catalog li:nth-child(even) { border-top-color: #007683; }
+.byteplus .cinema { padding-inline: clamp(24px,5vw,72px); }
+.byteplus .cinema :is(h1,p,a) { color: white; }
+.byteplus h1 span { color: #a1f1ec; }
+.byteplus .intro > p:not(.brand) { max-width: 30em; }
+.byteplus .catalog ul { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0; }
+.byteplus .contact dl { display: flex; gap: 24px; flex-wrap: wrap; }
+.huawei .migration { grid-template-columns: 1.2fr 1fr; }
+.huawei .migration .process { background: var(--wash); border: 0; padding: 30px; margin-block: 36px; }
+.huawei .process ol,.azure .process ol { grid-template-columns: 1fr; }
+.huawei .process li,.azure .process li { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; }
+.huawei .process li p,.azure .process li p { grid-column: 2; margin-top: 0; }
+.huawei .catalog ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.huawei .catalog li { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.azure .handbook { display: grid; grid-template-columns: 2fr 3fr; gap: 6%; align-items: start; }
+.azure .rail { position: sticky; top: 64px; }
+.azure .chapters { border-left: 1px solid var(--rule); padding: 32px 0 0 7%; }
+.azure .chapters .overview { border: 0; }
+@media (max-width: 900px) {
+  .byteplus .catalog ul,.google .catalog ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .aws .console { grid-template-columns: 1fr; }
+  .aws .console .intro { padding: 12px 0; }
+  .aws .console .catalog { padding: 20px 0 0; }
+}
+@media (max-width: 720px) {
+  .vendor-wrap { width: calc(100% - 32px); }
+  .vendor-page :is(.pair,.feature,.overview,.editorial,.migration,.handbook) { display: block; }
+  .vendor-page .process ol,.vendor-page .catalog ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .vendor-page .rail { position: static; }
+  .azure .chapters { padding: 0; border: 0; }
+  .tencent .signal-scene { margin-bottom: 28px; }
+  .huawei .migration .process { margin: 0 0 24px; }
+  .huawei .catalog li { display: block; }
+}
+@media (max-width: 460px) {
+  .vendor-page .process ol,.vendor-page .catalog ul { grid-template-columns: 1fr; }
+  .vendor-page .catalog li { padding: 12px 16px; }
+  .vendor-page .contact dl { display: block; }
+}
+
+.vendor-page .catalog-source { margin-top: 18px; font-size: 14px; }
+.aws .catalog-source a { color: #9aece9; }
+@media (min-width: 901px) {
+  .byteplus .catalog ul { grid-template-columns: repeat(4,minmax(0,1fr)); row-gap: 12px; }
+}
+
+/* 腾讯云：在游戏场景中标出实时信号的扩散中心。 */
+.tencent .signal-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 64px 8px 64px 8px;
+}
+.tencent .signal-scene .cover { display: block; margin: 0; }
+.tencent .signal-node {
+  position: absolute;
+  left: 72%;
+  top: 44%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #00bdb8;
+  box-shadow: 0 0 14px #003e5e;
+}
+.tencent .signal-node::before,.tencent .signal-node::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid #b9fffa;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* AWS：四个区域节点之间传递一束光。 */
+.aws .region-route {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(100%, 270px);
+  height: 12px;
+  margin-top: 34px;
+  background: linear-gradient(#508895,#508895) center / 100% 1px no-repeat;
+}
+.aws .region-route i {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #85d6da;
+  border-radius: 50%;
+  background: #172c41;
+  z-index: 1;
+}
+.aws .region-route::after {
+  content: "";
+  position: absolute;
+  width: 25%;
+  height: 2px;
+  background: linear-gradient(90deg,transparent,#a4fff1);
+  opacity: 0;
+}
+
+/* 谷歌云：小型柱状图随时间起伏。 */
+.google .query-bars { display: inline-flex; height: 24px; align-items: end; gap: 3px; }
+.google .query-bars i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: #005be0;
+  transform-origin: bottom;
+}
+.google .query-bars i:nth-child(even) { height: 70%; background: #007683; }
+.google .query-bars i:nth-child(3) { height: 84%; }
+
+/* BytePlus：以缓慢的镜头推近呈现直播封面。 */
+.byteplus .cinema { position: relative; isolation: isolate; overflow: hidden; background: #122536; }
+.byteplus .cinema::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg,#122536 10%,#122536db 45%,#12253666),
+    url('/Arcsky/skin/img/live-streaming-optimization-case-c04d7fbbd2.webp') center/cover;
+  transform-origin: 78% 50%;
+}
+
+/* 华为云：依次描画四个迁移步骤的分隔线。 */
+.huawei .process li { position: relative; }
+.huawei .process li::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg,#005be0,#00a9a5);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Azure：三个半透明平面组成混合云图层。 */
+.azure .cloud-stack { position: relative; width: 108px; height: 74px; margin-top: 26px; }
+.azure .cloud-stack i {
+  position: absolute;
+  left: 17px;
+  top: 12px;
+  width: 68px;
+  height: 36px;
+  background: linear-gradient(120deg,#a5dcffcc,#0083dbaa);
+  border: 1px solid #387fae;
+  border-radius: 6px;
+  transform: rotate(-23deg) skewX(37deg);
+}
+.azure .cloud-stack i:first-child { top: 32px; background: #0067b9; }
+.azure .cloud-stack i:nth-child(2) { top: 22px; background: #40a5dc; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tencent .signal-node::before,.tencent .signal-node::after { animation: signal-ripple 3.6s ease-out infinite; }
+  .tencent .signal-node::after { animation-delay: -1.8s; }
+  .aws .region-route::after { animation: region-transit 4s ease-in-out infinite; }
+  .google .query-bars i { animation: query-level 2s ease-in-out infinite alternate; }
+  .google .query-bars i:nth-child(2) { animation-delay: -1.4s; }
+  .google .query-bars i:nth-child(3) { animation-delay: -.8s; }
+  .google .query-bars i:nth-child(4) { animation-delay: -1.9s; }
+  .google .query-bars i:nth-child(5) { animation-delay: -.4s; }
+  .byteplus .cinema::before { animation: cinema-zoom 10s ease-in-out infinite alternate; }
+  .huawei .process li::after { animation: migration-line 8s ease-in-out infinite; }
+  .huawei .process li:nth-child(2)::after { animation-delay: 2s; }
+  .huawei .process li:nth-child(3)::after { animation-delay: 4s; }
+  .huawei .process li:nth-child(4)::after { animation-delay: 6s; }
+  .azure .cloud-stack i:nth-child(2) { --lift: -4px; animation: stack-lift 4s ease-in-out infinite; }
+  .azure .cloud-stack i:last-child { --lift: -10px; animation: stack-lift 4s ease-in-out infinite; }
+}
+@keyframes signal-ripple {
+  0% { opacity: .95; transform: scale(.45); }
+  85%,100% { opacity: 0; transform: scale(3.4); }
+}
+@keyframes region-transit {
+  0% { opacity: 0; transform: translateX(0); }
+  12%,76% { opacity: 1; }
+  90%,100% { opacity: 0; transform: translateX(300%); }
+}
+@keyframes query-level { from { transform: scaleY(.34); } to { transform: scaleY(1); } }
+@keyframes cinema-zoom { to { transform: scale(1.10); } }
+@keyframes migration-line {
+  0% { transform: scaleX(0); opacity: 0; }
+  5% { opacity: 1; }
+  23% { transform: scaleX(1); opacity: 1; }
+  34%,100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes stack-lift { 50% { translate: 0 var(--lift); } }
+
+/* 每项首次进入视口时播放。基础样式保持可读，页内跳转和键盘焦点可直接定位。 */
+@media (prefers-reduced-motion: no-preference) {
+  .vendor-page { --entry-x: 0px; --entry-y: 12px; --entry-scale: 1; }
+  .vendor-page.tencent { --entry-x: -9px; --entry-y: 6px; }
+  .vendor-page.aws { --entry-x: -12px; --entry-y: 0px; }
+  .vendor-page.google { --entry-y: 8px; --entry-scale: .98; }
+  .vendor-page.byteplus { --entry-y: 0px; --entry-scale: .975; }
+  .vendor-page.azure { --entry-x: -6px; --entry-y: 10px; }
+
+  .vendor-page .in-view {
+    animation: vendor-entry 520ms cubic-bezier(.18,.72,.24,1) backwards;
+    animation-delay: var(--entry-delay, 0ms);
+  }
+  .vendor-page .intro h1,.vendor-page .overview p { --entry-delay: 45ms; }
+  .vendor-page .intro > p:not(.brand) { --entry-delay: 80ms; }
+  .vendor-page .intro .actions { --entry-delay: 120ms; }
+  .vendor-page :is(.catalog li,.process li,.contact dl > div):nth-child(3n + 2) { --entry-delay: 55ms; }
+  .vendor-page :is(.catalog li,.process li,.contact dl > div):nth-child(3n) { --entry-delay: 110ms; }
+
+  .vendor-page .overview h2.in-view::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 42px;
+    height: 2px;
+    background: #007683;
+    transform-origin: left;
+    animation: vendor-underline 620ms ease-out both;
+  }
+  .vendor-page .overview h2 { position: relative; }
+  .vendor-page .questions details { --entry-y: 5px; --entry-scale: 1; }
+  .vendor-page .contact-icon { transition: transform 220ms ease; }
+  .vendor-page .contact dl > div:focus-within .contact-icon { transform: translateY(-2px); }
+  .vendor-page .in-view:focus-within { animation: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vendor-page .catalog li { transition: translate 200ms ease, box-shadow 200ms ease; }
+  .vendor-page .catalog li:hover { translate: 0 -3px; box-shadow: 0 6px 16px #173b5515; }
+  .vendor-page .contact dl > div:hover .contact-icon { transform: translateY(-2px); }
+}
+@keyframes vendor-entry {
+  from { opacity: .55; transform: translate(var(--entry-x),var(--entry-y)) scale(var(--entry-scale)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vendor-underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
